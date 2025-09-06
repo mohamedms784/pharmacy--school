@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>فيتامينات - Pharmacy School</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/48/000000/pharmacy.png" alt="Logo" />
+      <span>Pharmacy School</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">الرئيسية</a></li>
+        <li><a href="../index.html#categories">التصنيفات</a></li>
+        <li><a href="../articles/">المقالات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title">تصنيف: فيتامينات</h2>
+
+      <div class="articles-list">
+        <h3>مقالات</h3>
+        <!-- سيتم إضافتها بالجافاسكريبت -->
+      </div>
+
+      <div class="videos-list mt-5">
+        <h3>فيديوهات</h3>
+        <!-- سيتم إضافتها بالجافاسكريبت -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-3">
+    &copy; 2025 Pharmacy School. جميع الحقوق محفوظة.
+  </footer>
+
+  <script>
+    const data = // انسخ كامل JSON هنا
+    const cat = data.categories.find(c => c.slug === 'vitamins');
+
+    document.querySelector('.articles-list').insertAdjacentHTML('beforeend',
+      cat.articles.map(art => `
+        <div class="article-item mb-3">
+          <h4><a href="../articles/article-${art.id}.html">${art.title}</a></h4>
+          <p><i class="far fa-clock"></i> وقت القراءة: ${art.read_time} دقيقة</p>
+        </div>
+      `).join('')
+    );
+
+    document.querySelector('.videos-list').insertAdjacentHTML('beforeend',
+      cat.videos.map(vid => `
+        <div class="video-item mb-3">
+          <iframe width="100%" height="315" src="https://www.youtube.com/embed/${vid.youtube_id}" frameborder="0" allowfullscreen></iframe>
+          <h4>${vid.title}</h4>
+        </div>
+      `).join('')
+    );
+  </script>
+</body>
+</html>
